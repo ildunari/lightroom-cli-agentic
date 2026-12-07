@@ -101,3 +101,10 @@ For ordinary code changes:
 - Schema/help smoke passes for any added command.
 - Full non-e2e test suite passes before pushing or opening a PR unless a failure is clearly unrelated and documented.
 - Live Lightroom smoke is run for bridge/plugin behavior when Lightroom is available; otherwise document that it was not run.
+
+## Housekeeping
+
+- Delete stale packaging output (`dist/`, `dist_new/`, `build/`, `*.egg-info/`) and coverage output (`htmlcov/`, `.coverage`) once a build or check is verified; releases ship from `publish.yml`, so keep no local wheels beyond the latest.
+- Remove dev-only session files (`HANDOVER*.md`, `TASK.md`) and stray `*.lrdevplugin` symlinks or `.worktrees/` checkouts when their work is finished.
+- In `docs/plans/`, delete or fold superseded plans into the current one instead of keeping old dated copies; update the plan path in "Current Goal" when it changes.
+- When commands, schema, paths, or setup change, update `README.md`, `README.ja.md`, `CHANGELOG.md`, `plugin/skills/lightroom-cli/SKILL.md`, and this file in the same change.
